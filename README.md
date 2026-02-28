@@ -1,104 +1,105 @@
 # 📦 Telegram Chat Importer
 
-Инструмент для восстановления переписки в Telegram — импортирует экспортированный JSON обратно в чат.
+A tool for restoring Telegram chat history — imports exported JSON back into a chat.
 
 ---
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
 telegram_import/
-├── telegram_import.py      — импорт чата из result.json обратно в Telegram
-├── delete_imported.py      — удаление импортированных сообщений
-├── config.ini              — твои API ключи (создай из config_template.ini)
-├── config_template.ini     — шаблон конфига
-├── requirements.txt        — зависимости Python
-└── README.md               — эта инструкция
+├── telegram_import.py      — imports chat from result.json back into Telegram
+├── delete_imported.py      — deletes imported messages
+├── config.ini              — your API keys (create from config_template.ini)
+├── config_template.ini     — config template
+├── requirements.txt        — Python dependencies
+└── README.md               — this guide
 ```
 
 ---
 
-## ⚙️ Установка
+## ⚙️ Setup
 
-### 1. Получи API ключи
-1. Зайди на https://my.telegram.org/apps
-2. Войди в свой аккаунт Telegram
-3. Создай приложение (название и платформа — любые)
-4. Скопируй `api_id` и `api_hash`
+### 1. Get API keys
+1. Go to https://my.telegram.org/apps
+2. Log in with your Telegram account
+3. Create an application (name and platform can be anything)
+4. Copy `api_id` and `api_hash`
 
-### 2. Настрой config.ini
-Скопируй `config_template.ini` → `config.ini` и вставь свои ключи:
+### 2. Configure config.ini
+Copy `config_template.ini` → `config.ini` and fill in your keys:
 ```ini
 [API]
 api_id = 12345678
 api_hash = abcdef1234567890abcdef1234567890
 ```
 
-### 3. Установи зависимости
+### 3. Install dependencies
 ```powershell
 pip install -r requirements.txt
 ```
 
 ---
 
-## 📤 Экспорт чата из Telegram
+## 📤 Exporting chat from Telegram
 
-1. Открой **Telegram Desktop** (не мобильное!)
-2. Зайди в нужный чат
-3. Нажми три точки (⋮) → **Export chat history**
-4. Выбери формат **JSON**
-5. Поставь галочки на **все типы файлов**, размер — максимальный
-6. Нажми Export
+1. Open **Telegram Desktop** (not the mobile app!)
+2. Go to the chat you want to export
+3. Click the three dots (⋮) → **Export chat history**
+4. Select **JSON** format
+5. Check **all file types** and set size to maximum
+6. Click Export
 
-Получишь папку с `result.json` и медиафайлами.
+You'll get a folder containing `result.json` and media files.
 
 ---
 
-## 🚀 Использование
+## 🚀 Usage
 
-### Импорт чата
+### Import chat
 ```powershell
-# Обычный импорт
-python telegram_import.py --path "C:\Users\zip\Downloads\Telegram Desktop\chat" --peer "+4915231603943"
+# Regular import
+python telegram_import.py --path "..." --peer "number or @username"
 
-# Тест без финального коммита
-python telegram_import.py --path "..." --peer "+4915231603943" --test_only
+# Test run without committing
+python telegram_import.py --path "..." --peer "number or @username" --test_only
 
-# Импортировать только первые N сообщений
-python telegram_import.py --path "..." --peer "+4915231603943" --limit 100
+# Import only the first N messages
+python telegram_import.py --path "..." --peer "number or @username" --limit 100
 ```
 
-### Удаление импортированных сообщений
+### Delete imported messages
 ```powershell
-# Тест — показать сколько найдено, ничего не удалять
-python delete_imported.py --peer "+4915231603943" --test_only
+# Test — show how many found, delete nothing
+python delete_imported.py --peer "number or @username" --test_only
 
-# Удалить только у себя
-python delete_imported.py --peer "+4915231603943"
+# Delete only for yourself
+python delete_imported.py --peer "number or @username"
 
-# Удалить у обоих участников
-python delete_imported.py --peer "+4915231603943" --for_everyone
+# Delete for both participants
+python delete_imported.py --peer "number or @username" --for_everyone
 
-# Проверить только последние N сообщений
-python delete_imported.py --peer "+4915231603943" --limit 1000
+# Check only the last N messages
+python delete_imported.py --peer "number or @username" --limit 1000
 ```
 
 ---
 
-## ⚠️ Важные нюансы
+## ⚠️ Important notes
 
-- **Импортированные сообщения видны у обоих** участников и помечены как импортированные
-- **При экспорте** обязательно выбери все типы файлов — иначе импорт упадёт с ошибкой
-- **`tgcrypto`** ускоряет работу за счёт нативного шифрования — рекомендуется
-- При первом запуске Telegram попросит ввести номер телефона и код — это нормально, сессия сохранится в файл `tg_session.session`
+- **Imported messages are visible to both participants** and are marked as imported
+- **When exporting**, make sure to select all file types — otherwise the import will fail
+- **`tgcrypto`** speeds things up via native encryption — recommended
+- On first run, Telegram will ask for your phone number and confirmation code — this is normal, the session will be saved to `tg_session.session`
 
 ---
 
-## ❓ Частые проблемы
+## ❓ Common issues
 
-| Ошибка | Решение |
-|--------|---------|
-| `KeyError: 'API'` | Переименуй `config_template.ini` в `config.ini` и заполни ключи |
-| `File not included...` | При экспорте не были выбраны все типы файлов — экспортируй заново |
-| `FloodWait` | Telegram просит подождать — скрипт сам обработает и продолжит |
-| `peer not found` | Проверь номер телефона — без пробелов, с `+` и кодом страны |
+| Error | Solution |
+|-------|---------|
+| `KeyError: 'API'` | Rename `config_template.ini` to `config.ini` and fill in the keys |
+| `File not included...` | Not all file types were selected during export — re-export the chat |
+| `FloodWait` | Telegram asks to wait — the script handles this automatically and continues |
+| `peer not found` | Check the phone number — no spaces, include `+` and country code, or use @username |
+| `OperationalError: no such column: version` | Delete `tg_session.session` and run again |
